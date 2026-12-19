@@ -2,7 +2,10 @@ const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [..
 
 // Phone menu
 const menu = $('.menu'), nav = $('#nav');
-menu.onclick = () => menu.setAttribute('aria-expanded', nav.classList.toggle('open'));
+const toggle = on => { nav.classList.toggle('open', on); menu.setAttribute('aria-expanded', on); menu.textContent = on ? 'Close' : 'Menu'; };
+menu.onclick = () => toggle(!nav.classList.contains('open'));
+document.addEventListener('click', e => { if (nav.classList.contains('open') && !e.target.closest('.top')) toggle(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { toggle(false); menu.focus(); } });
 
 // Discord online count (needs the server widget switched on; stays hidden otherwise)
 const live = $('.live');
@@ -31,7 +34,9 @@ if (box) {
     $$('[data-cat]', box).forEach(x => x.classList.toggle('off', f !== 'all' && x.dataset.cat !== f));
     if (save) history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f);
   };
-  $('.chips', box).onclick = e => { const b = e.target.closest('button'); if (b) set(b.dataset.f, true); };
+  $('.chips', box).onclick = e => { const b = e.target.closest('button'); if (!b) return; set(b.dataset.f, true);
+    b.scrollIntoView({ block: 'nearest', inline: 'center' });
+    if (box.getBoundingClientRect().top < 0) scrollTo({ top: box.getBoundingClientRect().top + scrollY - 69, behavior: 'instant' }); };
   const go = () => set(location.hash.slice(1) || 'all'); go(); addEventListener('hashchange', go);
 }
 
@@ -44,8 +49,27 @@ if ($('.poster')) {
   const show = n => { i = (n + list.length) % list.length; const a = list[i], t = $('img', a).alt; const im = $('img', d); im.src = a.href; im.alt = t; $('p', d).textContent = `${t} (${i + 1} of ${list.length})`; };
   $$('.poster').forEach(a => a.addEventListener('click', e => { if (e.ctrlKey || e.metaKey) return; e.preventDefault(); list = $$('.poster:not(.off)'); show(list.indexOf(a)); d.showModal(); }));
   d.onclick = e => { if (e.target.closest('.p')) show(i - 1); else if (e.target.closest('.n')) show(i + 1); else if (e.target.tagName !== 'IMG') d.close(); };
+  let x0 = null, y0;
+  d.addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+  d.addEventListener('touchend', e => {
+    if (x0 === null || (window.visualViewport && visualViewport.scale > 1.05)) return; // leave pinch-zoomed posters alone
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) show(i + (dx < 0 ? 1 : -1));
+  }, { passive: true });
   d.onkeydown = e => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); };
 }
+
+// Long unit files start folded on phones
+if (matchMedia('(max-width:860px)').matches) $$('.unit .prose').forEach(p => {
+  if (p.scrollHeight < 620) return;
+  const b = document.createElement('button'); b.className = 'expand'; p.classList.add('clamp');
+  const label = () => { const shut = p.classList.contains('clamp'); b.textContent = shut ? 'Read the full file' : 'Show less'; b.setAttribute('aria-expanded', !shut); };
+  b.onclick = () => { if (!p.classList.toggle('clamp')) return label(); label(); p.closest('.unit').scrollIntoView({ behavior: 'instant' }); };
+  p.addEventListener('focusin', () => { p.classList.remove('clamp'); label(); });
+  label(); p.after(b);
+});
+// Close the jump list after choosing a section
+$$('.toc a').forEach(a => a.addEventListener('click', () => a.closest('details').open = false));
 
 // Reinforce stratagem
 const strat = $('.strat');
