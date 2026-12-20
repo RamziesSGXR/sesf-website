@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio | SESF Helldivers</title>
+<meta name="description" content="Four stations from Fort Sanctuary: music, hosts, news and a word from our sponsors.">
+<meta name="theme-color" content="#0b1016">
+<meta property="og:title" content="Radio | SESF Helldivers">
+<meta property="og:description" content="Four stations from Fort Sanctuary: music, hosts, news and a word from our sponsors.">
+<meta property="og:image" content="https://www.sesfhelldivers.com/img/share.jpg">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,400..900&display=swap">
+<link rel="stylesheet" href="css/site.css?v=59c2ce70">
+<script src="js/site.js?v=d1731f49" defer></script>
+<script type="module" src="js/radio.js?v=2b9295b7"></script>
+</head>
+<body id="top" class="radio">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="img/logo.webp" alt="" width="46" height="46"><span>SESF <b>Helldivers</b></span></a>
+<a class="btn small join" href="https://discord.gg/vb37pDcvXy" rel="noopener">Join</a>
+<button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="missions.html">Missions</a><a href="reports.html">Hell-Reports</a><a href="enemies.html">Enemies</a><a href="posters.html">Posters</a><a href="radio.html" aria-current="page">Radio</a><a href="units.html">Units</a><a href="about.html">About</a><a class="btn small" href="https://discord.gg/vb37pDcvXy" rel="noopener">Join Discord</a></nav>
+</div></header>
+<main id="main">
+<section class="stage" id="now" aria-label="Radio player"><div class="sky" id="sky" aria-hidden="true"></div>
+<div class="wrap"><div class="srow"><h1>SESF Radio</h1><button id="popBtn" class="pop" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM12 12h8v7h-8z"/></svg>Pop out</button><label class="vol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 8.5a5 5 0 0 1 0 7"/></svg><span class="sr">Volume</span><input id="vol" type="range" min="0" max="1" step="0.01" value="1"></label></div>
+<div class="set"><img id="nowIcon" class="mark" src="radio-files/icons/Liberty101-mark.webp" alt="" width="480" height="480" draggable="false">
+<div class="info"><div class="names"><h2 id="nowStation">Tuning…</h2><p id="nowTag"></p></div>
+<div class="what"><i id="onairDot"></i><p id="nowWhat" aria-live="polite">Press play</p></div>
+<div class="sig"><canvas id="wave" aria-hidden="true"></canvas><span id="clock"></span></div>
+<p class="soon" id="soon"></p>
+<div class="pctl"><button id="prevBtn" aria-label="Previous station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5 8.5 12l7 7"/></svg></button><button id="playBtn" class="pplay" aria-label="Play"><svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><svg id="pauseIcon" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 4.5h4.4v15H6zM13.6 4.5H18v15h-4.4z"/></svg></button><button id="nextBtn" aria-label="Next station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 5 7 7-7 7"/></svg></button></div></div></div>
+<div class="tuner"><div class="scale" aria-hidden="true"><div id="dots"></div><b></b></div><ul id="stations" class="band4" aria-label="Stations"></ul><noscript><p>The radio needs JavaScript switched on.</p></noscript></div></div></section>
+<section class="wrap along"><h2>Listen while you dive</h2><div class="three3"><div><h3>On your phone</h3><p>Lock the screen or switch apps and the radio plays on. Change station from the lock screen.</p></div><div><h3>Behind a game</h3><p>The media keys on your keyboard or headset play, pause and change station without leaving the game.</p></div><div id="popTip" hidden><h3>On top of a game</h3><p>Pop out a small player that stays above a windowed or borderless game.</p></div></div><p class="fine">Voices made with ElevenLabs.</p></section>
+<div class="mini" id="mini" inert><img id="miniIcon" alt="" width="44" height="44"><button id="miniUp" aria-label="Back to the player"><b></b><span></span></button><button id="miniPlay" class="pplay" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4.4v15H6zM13.6 4.5H18v15h-4.4z"/></svg></button><button id="miniNext" aria-label="Next station"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 5 7 7-7 7"/></svg></button></div>
+<p id="said" class="sr" role="status"></p><audio id="deck" preload="auto"></audio>
+</main>
+<footer><div class="wrap">
+<div class="fgrid"><div class="fbrand"><img src="img/patch.webp" alt="" width="120" height="120" loading="lazy"><div><p class="know">Would you like to know more?</p><p>Super Earth Special Forces, a Helldivers 2 community. All divers welcome.</p><a class="btn" href="https://discord.gg/vb37pDcvXy" rel="noopener">Join the Discord</a></div></div>
+<nav class="flist" aria-label="Footer"><h2>The site</h2><ul><li><a href="index.html">Home</a></li><li><a href="missions.html">Missions</a></li><li><a href="reports.html">Hell-Reports</a></li><li><a href="enemies.html">Enemies</a></li><li><a href="posters.html">Posters</a></li><li><a href="radio.html">Radio</a></li><li><a href="units.html">Units</a></li><li><a href="about.html">About</a></li></ul></nav>
+<div class="flist"><h2>Find us</h2><ul><li><a href="https://discord.gg/vb37pDcvXy" rel="noopener">Discord</a></li><li><a href="https://www.youtube.com/@SESFHelldivers" rel="noopener">YouTube</a></li><li><a href="https://www.tiktok.com/@sesf_helldivers" rel="noopener">TikTok</a></li><li><a href="https://bsky.app/profile/sesf-helldivers.bsky.social" rel="noopener">Bluesky</a></li><li><a href="https://steamcommunity.com/groups/SESFhelldivers/" rel="noopener">Steam</a></li><li><a href="https://hd2clans.com/clan/559" rel="noopener">HD2 Clans</a></li></ul></div></div>
+<div class="fend"><p class="fine">SESF is a fan project. It is independent of Arrowhead Game Studios and Sony Interactive Entertainment, and all content here is unofficial. Banner art and SESF patch by <a href="https://www.tiktok.com/@mostwantedmerch" rel="noopener">Chechin</a>.</p><a class="totop" href="#top">Back to top</a></div>
+</div></footer>
+</body>
+</html>
