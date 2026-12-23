@@ -7,11 +7,11 @@ menu.onclick = () => toggle(!nav.classList.contains('open'));
 document.addEventListener('click', e => { if (nav.classList.contains('open') && !e.target.closest('.top')) toggle(false); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { toggle(false); menu.focus(); } });
 
-// Discord online count (needs the server widget switched on; stays hidden otherwise)
-const live = $('.live');
-if (live) fetch('https://discord.com/api/guilds/1208840911392477268/widget.json').then(r => r.ok ? r.json() : Promise.reject()).then(d => {
-  if (!d.presence_count) return;
-  $('b', live).textContent = d.presence_count.toLocaleString(); live.hidden = false;
+// Discord member and online counts, read from the public invite (stays hidden if Discord does not answer)
+const lives = $$('.live[hidden]');
+if (lives.length) fetch('https://discord.com/api/v10/invites/vb37pDcvXy?with_counts=true').then(r => r.ok ? r.json() : Promise.reject()).then(d => {
+  const m = d.approximate_member_count, o = d.approximate_presence_count; if (!m || !o) return;
+  lives.forEach(l => { $('span', l).innerHTML = `<b>${m.toLocaleString()}</b> members, <b>${o.toLocaleString()}</b> online now`; l.hidden = false; });
 }).catch(() => {});
 
 // Videos load from YouTube only when played
@@ -28,10 +28,18 @@ $$('.video').forEach(a => a.addEventListener('click', e => {
 // Filters, linkable as posters.html#award
 const box = $('.filterable');
 if (box) {
+  // Long lists (the posters) open 24 at a time
+  const more = $('.showmore', box), STEP = 24; let room = STEP;
+  const trim = () => {
+    if (!more) return;
+    const L = $$('.poster:not(.off)', box); L.forEach((x, n) => x.classList.toggle('later', n >= room));
+    more.hidden = L.length <= room; more.textContent = `Show more (${L.length - room} left)`;
+  };
+  if (more) more.onclick = () => { const n = room; room += STEP; trim(); $$('.poster:not(.off)', box)[n].focus({ preventScroll: true }); };
   const set = (f, save) => {
     const b = $(`.chips [data-f="${CSS.escape(f)}"]`, box); if (!b) return;
     $$('.chips button', box).forEach(x => x.setAttribute('aria-pressed', x === b));
-    $$('[data-cat]', box).forEach(x => x.classList.toggle('off', f !== 'all' && x.dataset.cat !== f));
+    $$('[data-cat]', box).forEach(x => x.classList.toggle('off', f !== 'all' && x.dataset.cat !== f)); room = STEP; trim();
     if (save) history.replaceState(null, '', f === 'all' ? location.pathname : '#' + f);
   };
   $('.chips', box).onclick = e => { const b = e.target.closest('button'); if (!b) return; set(b.dataset.f, true);
